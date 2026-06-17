@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Personnel": {
+      "title": "Personnel",
+      "description": "A staff member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "department": { "type": "string" },
+        "coordinatorUnit": { "type": "string" },
+        "role": { "type": "string" },
+        "employmentType": { "type": "string", "enum": ["MEMUR", "SOZLESMELI_PROJE_PERSONELI"] },
+        "email": { "type": "string" },
+        "assignedModules": { "type": "string" }
+      },
+      "required": ["id", "name", "department", "coordinatorUnit", "role", "employmentType", "email"]
+    },
+    "LeaveRecord": {
+      "title": "Leave Record",
+      "description": "Records of personnel leaves.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "personnelId": { "type": "string" },
+        "type": { "type": "string", "enum": ["GUNLUK", "SAATLIK", "RAPOR", "YILLIK", "MAZERET", "UCRETSIZ"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "durationHours": { "type": "number" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["BEKLIYOR", "ONAYLANDI", "REDDEDILDI"] }
+      },
+      "required": ["id", "personnelId", "type", "startDate", "status"]
+    },
+    "ActivityRecord": {
+      "title": "Activity Record",
+      "description": "Timesheet activities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "personnelId": { "type": "string" },
+        "date": { "type": "string" },
+        "module": { "type": "string" },
+        "hoursSpent": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "personnelId", "date", "module", "hoursSpent", "description"]
+    },
+    "OvertimeRecord": {
+      "title": "Overtime Record",
+      "description": "Manual overtime logs.",
+      "type": "object",
+      "properties": {
+        "personnelId": { "type": "string" },
+        "hours": { "type": "number" }
+      },
+      "required": ["personnelId", "hours"]
+    }
+  },
+  "firestore": {
+    "personnel/{personnelId}": {
+      "schema": { "$ref": "#/entities/Personnel" },
+      "description": "Personnel profiles"
+    },
+    "leaves/{leaveId}": {
+      "schema": { "$ref": "#/entities/LeaveRecord" },
+      "description": "Leaves"
+    },
+    "activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityRecord" },
+      "description": "Activities"
+    },
+    "overtimes/{personnelId}": {
+      "schema": { "$ref": "#/entities/OvertimeRecord" },
+      "description": "Overtimes per personnel"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read/write access for internal personnel management tool
+    match /personnel/{personnelId} {
+      allow read, write: if true;
+    }
+
+    match /leaves/{leaveId} {
+      allow read, write: if true;
+    }
+
+    match /activities/{activityId} {
+      allow read, write: if true;
+    }
+
+    match /overtimes/{personnelId} {
+      allow read, write: if true;
+    }
+
+    // Default deny-all catch-all for any other path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
